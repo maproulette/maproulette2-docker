@@ -1,5 +1,5 @@
-ARG NODE_TAG=22-bullseye
-ARG NGINX_TAG=1.25-alpine
+ARG NODE_TAG=26-bookworm
+ARG NGINX_TAG=1.31-alpine
 FROM docker.io/library/node:${NODE_TAG} as builder
 
 ARG GIT="maproulette/maproulette3"
@@ -10,9 +10,7 @@ RUN \
     apt-get update && \
     apt-get install --no-install-recommends -y \
         jq \
-        python2 \
     && \
-    ln -sf /usr/bin/python2 /usr/bin/python && \
     rm -rf /var/lib/apt/lists/*
 
 RUN \
