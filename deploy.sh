@@ -189,7 +189,7 @@ if [[ "$api" = true ]]; then
                 -e POSTGRES_USER=mrdbuser \
                 -e POSTGRES_PASSWORD=mrdbpass \
                 --volume "$(pwd)/postgres-data":/var/lib/postgresql/data \
-                postgis/postgis:13-3.3
+                postgis/postgis:17-3.5
         fi
     fi
 

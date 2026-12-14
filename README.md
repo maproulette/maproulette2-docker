@@ -1,5 +1,5 @@
 # MapRoulette in Docker
-Docker image and deployment scripts for Map Roulette api, database and fronted. This tool creates a MapRoulette backend image as well as a postgres-postgis image. The postgis image is using [https://hub.docker.com/r/mdillon/postgis/](mdillon/postgis). A default database is created mrdata and the container is linked to the MapRoulette API container. This can be used for deploying the entire stack or any of the 3 components individually. The frontend is deployed with an nginx docker image and the static build files from the MapRoulette frontend.
+Docker image and deployment scripts for Map Roulette api, database and fronted. This tool creates a MapRoulette backend image as well as a postgres-postgis image. The postgis image is using [postgis/postgis](https://hub.docker.com/r/postgis/postgis/). A default database is created mrdata and the container is linked to the MapRoulette API container. This can be used for deploying the entire stack or any of the 3 components individually. The frontend is deployed with an nginx docker image and the static build files from the MapRoulette frontend.
 
 # Deployment
 
@@ -18,6 +18,14 @@ To avoid accidentally checking in private keys, the `api/application-overrides.t
 * **maproulette.super.key** - This is the api key that can be used for any API requests and the server will assume that the person making the request is a super user. No requirement to login.
 * **maproulette.super.accounts** - This is a comma separated list of OSM account ids that will be elevated to super user access when they login.
 * **maproulette.bootstrap** - Set this to `true` when you build a new MapRoulette API with a new database.
+
+The API container also runs the Rust API (`api-v3`, serving `/api/v3/` on port 9001) next to the Scala API (port 9000). Copy `api/api-v3.template.env` as `api/api-v3.env` and update it:
+
+* **DATABASE_URL** - The same database as `db.default.url`, as a `postgres://user:pass@host:port/db` URL.
+* **APPLICATION_SECRET** - The session signing key, at least 32 characters. The Scala API reads it too, so both APIs share one key.
+* **ALLOWED_ORIGINS** - Comma-separated frontend origins, such as `http://localhost:3000`.
+
+Note: Postgres 17 or newer is required.
 
 ##### Frontend
 The frontend requires certain properties to be updated as well. The main configuration is located within the [maproulette3 repository as .env](https://github.com/maproulette/maproulette3/blob/main/.env), and the below will override the originals.

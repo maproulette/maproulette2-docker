@@ -3,3 +3,6 @@ api/application-overrides.conf
 frontend/env.production
 frontend/customLayers.json
 /conf.sh
+api/api-v3.env
+.DS_Store
+

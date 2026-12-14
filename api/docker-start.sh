@@ -9,7 +9,7 @@ export IMAGE_TAG=${VERSION//\//-}
 if [[ "${USE_HOST_NETWORK}" == "true" ]]; then
   dockerNetworkArg=(--network=host)
 else
-  dockerNetworkArg=(--network mrnet -p 9000:9000)
+  dockerNetworkArg=(--network mrnet -p 9000:9000 -p 9001:9001)
 fi
 
 if [ "$(docker ps -qa -f name=maproulette-api)" ]; then

@@ -11,6 +11,7 @@ jobs:
       - name: Build the maproulette-api image for ubuntu-latest
         run: |
           cp ./api/application-overrides.template.conf ./api/application-overrides.conf
+          cp ./api/api-v3.template.env ./api/api-v3.env
           ./deploy.sh --api LATEST --buildOnly --dbExternal
 
   build-frontend:
